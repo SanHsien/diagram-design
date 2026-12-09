@@ -567,3 +567,9 @@ Baseline 推進：`reviewed_through` → `d74d8c2`、`reviewed_pr_through` → 5
 `tools\dev_check.ps1` exit 0；`python tools/check_upstream_updates.py --strict` exit 0。
 
 Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed_issue_through` 不變；`monitored` 新增 #536 `fabfa63`、#537 `a04c556`。
+
+## 2026-12-09：CodeQL 告警 #10–#15 駁回（皆 `false positive`）
+
+- **#11–#13（`export_svg.py` 的 `START_TAG_RE`，ReDoS）**：實測最壞是二次、不是指數（單一標籤 4 萬個屬性耗時 0.07 秒）；輸入是使用者本機要匯出的 SVG，不是網路輸入。
+- **#14、#15（`plantuml_extract.py`、`mermaid_extract.py`，bad-tag-filter）**：比對的是 PlantUML／Mermaid 的連線運算子 `-->`，不是 HTML 註解；這兩支不解析 HTML，`--!>` 的註解結尾差異不適用。
+- **#10（`scripts/verify-sequence-oauth.py` 的 `fail()`）**：只印驗證訊息（缺檔、缺運算子），沒有密碼或憑證進來；CodeQL 是依 OAuth 範例的命名推定。
