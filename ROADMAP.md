@@ -10,7 +10,6 @@
 
 | 項目 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- |
-| 推送後把遠端 Description 的型別數同步為 51 種 | 推送 2026-11-21 第十一輪同步後跑 `gh repo edit SanHsien/diagram-design --description "<GITHUB_REPO.md:5 的字串>"`；`gh repo view --json description` 與 `GITHUB_REPO.md:5` 逐字相同 | Codex | `GITHUB_REPO.md:5`（已改 51 種）；`docs/fork/DECISIONS.md` 2026-11-21 段 |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |

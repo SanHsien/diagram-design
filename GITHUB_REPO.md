@@ -2,7 +2,7 @@
 
 - Repository name: `diagram-design`
 - Default README: `README.md`
-- Description: `Windows-first 維護型 fork：51 種編輯級 HTML／SVG 圖表 skill。｜Editorial HTML+SVG diagrams for Claude Code, Codex, and Pi. Maintenance fork of cathrynlavery/diagram-design.`
+- Description: `繪製 54 種品牌風格圖表的 Agent 技能，輸出獨立 HTML／SVG 檔案；cathrynlavery/diagram-design 的 Windows 優先維護 fork｜Agent skill for 54 types of branded diagrams in self-contained HTML and SVG. Windows-first maintenance fork of cathrynlavery/diagram-design.`
 - Topics:
   - `ai-skills`
   - `claude-code`
