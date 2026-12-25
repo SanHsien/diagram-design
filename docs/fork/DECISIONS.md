@@ -589,3 +589,7 @@ Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed
 衝突：`setup-uv`、`playwright` 取上游較新版；`@anthropic-ai/claude-code` 留本 fork 較新的 2.1.318；`CHANGELOG.md` 留本 fork 自己的。
 
 延後：仍開啟的 #548、#558、#578、#602、#606、#619、#636、#639、#697、#698、#701–#709 等上游合併；#508、#521 是草稿，維持釘住。觸發條件：上游合併，或本 fork 遇到對應缺陷。
+
+## 2026-12-25：`pillow` 的 GHSA-rr9w-vmjp-9cg9 延後
+
+`ci/python` 的 `pillow` 沒有修正版可升，警示只影響 `ImageMath`，本 repo 沒有使用。Pillow 發布修正版時升級。
