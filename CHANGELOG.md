@@ -10,6 +10,16 @@
 
 ---
 
+## 2026-12-25（第十二輪上游同步）
+
+### 變更
+
+- **產品樹同步到上游 `aadb033`（2.6.283）。** 型別 51→54，新增 PDF 匯出、MCP server、三個內建 skin preset、更多 Mermaid 匯入。取捨見 `docs/fork/DECISIONS.md`。
+- **`report_issue.py` 改向本 fork 回報**，不會對上游開 issue。
+- CodeQL action 升到 4.39.7。
+
+---
+
 ## 2026-10-25（第四輪上游整批同步）
 
 ### 變更

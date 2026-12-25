@@ -106,6 +106,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from html_comments import TokenizerComments
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSET_DIR = ROOT / "skills/diagram-design/assets"
@@ -149,7 +150,7 @@ CSS_MOVES_MARK_RE = re.compile(
 # held to the contract even when the parser cannot read the tag that binds it.
 # See declares_bins.
 DECLARES_BINS_RE = re.compile(r"\bdata-bins\s*=", re.IGNORECASE)
-HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+HTML_COMMENT_RE = re.compile(r"<!--(?:-?>|.*?--!?>)", re.DOTALL)
 NUM_RE = re.compile(r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?")
 # Path-data tokens, number branch FIRST so an exponent's `e` is consumed as part
 # of its number instead of being read as a command. See parse_d.
@@ -294,7 +295,7 @@ def first_wins(attrs) -> dict:
     return seen
 
 
-class _Scanner(HTMLParser):
+class _Scanner(TokenizerComments, HTMLParser):
     """Collect paths, lines, texts, title/desc and style elements with ancestry.
 
     HTMLParser already lowercases tag and attribute names, tolerates unquoted
@@ -948,13 +949,17 @@ def check_ticks(ridges: list, doc: _Scanner, findings: list, name: str):
             continue
         line = element.line
         body = plain(element.body)
-        if not index.isdigit():
+        try:
+            position = int(index) if index.isdigit() else None
+        except ValueError:
+            # Superscripts and overly long digit strings can pass isdigit().
+            position = None
+        if position is None:
             findings.append(
                 "%s:%d: a bin tick has data-tick=%r, which is not a tick index"
                 % (name, line, index)
             )
             continue
-        position = int(index)
         if position in seen:
             findings.append(
                 "%s:%d: a second tick with data-tick=%r — one tick, one caption"

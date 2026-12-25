@@ -220,6 +220,17 @@ def run_cases(h: Harness) -> int:
                 "svg{opacity:0.9}"):
         h.expect_clean("a <style> rule %s passes" % css, styled(css))
 
+    h.expect_findings(
+        "a hiding rule reaching a mark with a quoted > in an attribute is one finding",
+        styled(".concealed{display:none}").replace(
+            node("C", 2),
+            node("C", 2).replace('<circle ', '<circle aria-label="x>y" class="concealed" ', 1),
+            1,
+        ),
+        1,
+        "<style> rule",
+    )
+
     def headed(block: str) -> str:
         return honest().replace("</head>", block + "</head>", 1)
 
@@ -403,6 +414,57 @@ def run_cases(h: Harness) -> int:
             "hides a bound mark",
         )
 
+    # The HTML tokenizer also reads unquoted attribute values and valueless
+    # attributes. A hide declaration or transform written without quotes on
+    # a mark or ancestor group moves or hides the mark in the browser.
+    for hide in ('display=none', 'visibility=hidden', 'opacity=0', 'hidden'):
+        h.expect_named(
+            "a bound node with unquoted %s is a finding" % hide,
+            honest().replace(
+                node("C", 2), node("C", 2, extra=hide + " "), 1,
+            ),
+            "hides a bound mark",
+        )
+
+    h.expect_named(
+        "a hidden import path with unquoted stroke-opacity is a finding",
+        honest().replace(
+            arc("A", "C", 2, 0, 2),
+            arc("A", "C", 2, 0, 2, extra='stroke-opacity=0 '),
+            1,
+        ),
+        "hides a bound mark",
+    )
+
+    for wrapper, close in (('<g display=none>', "</g>"),
+                           ('<g visibility=hidden>', "</g>"),
+                           ('<g style=display:none>', "</g>"),
+                           ('<g hidden>', "</g>")):
+        h.expect_named(
+            "a bound node inside unquoted %s is a finding" % wrapper,
+            honest().replace(
+                node("C", 2),
+                wrapper + "\n" + node("C", 2) + "  " + close + "\n",
+                1,
+            ),
+            "hides a bound mark",
+        )
+
+    for title, wrapper, close in (
+        ("a boolean data attribute on a wrapper", '<g data-pinned>', "</g>"),
+        ("one valueless attribute whose name holds a dot", '<g data-note.hidden>', "</g>"),
+        ("a quoted value that spells display=none", '<g aria-label="display=none">', "</g>"),
+        ("a quoted > inside an attribute", '<g aria-label="not hidden > threshold">', "</g>"),
+    ):
+        h.expect_clean(
+            "%s passes" % title,
+            honest().replace(
+                node("C", 2),
+                wrapper + "\n" + node("C", 2) + "  " + close + "\n",
+                1,
+            ),
+        )
+
     h.expect_named(
         "a hidden import path is a finding",
         honest().replace(
@@ -490,6 +552,35 @@ def run_cases(h: Harness) -> int:
         "no readable x",
     )
 
+    for stroke in ("none", " Transparent ", "#abc0", "#2d314200",
+                   "rgba(45,49,66,0)", "RGB(45 49 66 / 0%)", "rgba(0,0,0,-.1)",
+                   "rgb(45 49 66 / none)", "rgba(45,49,66,/*note*/0)",
+                   "rgb(45 49 66 /*c*/ / /*note*/ 0%)",
+                   "rgba(45,49,66,/*unclosed)"):
+        h.expect_findings(
+            "an invisible %s stroke leaves the import undrawn" % stroke,
+            honest().replace(INK, stroke, 1),
+            1, "arc A→B has an invisible stroke",
+        )
+
+    for stroke in ("#abc1", "#2d314201", "rgb(0,0,0)", "rgba(45,49,66,0.28)",
+                   "rgb(45 49 66 / 1%)", "rgba(45,49,66,/*note*/0.28)"):
+        h.expect_clean(
+            "a visible %s stroke passes" % stroke,
+            honest().replace(INK, stroke, 1),
+        )
+
+    h.expect_named(
+        "an invisible import does not count toward the three required arcs",
+        document(
+            node("A", 0), node("B", 1), node("C", 2), node("D", 3),
+            arc("A", "B", 1, 0, 1),
+            arc("B", "C", 1, 1, 2),
+            arc("A", "D", 3, 0, 3, stroke="none"),
+        ),
+        "2 verifiable arc(s)",
+    )
+
     for title, paint in (
         ("a CSS-variable stroke is a finding", 'stroke="var(--color-accent)"'),
         ("a currentColor stroke is a finding", 'stroke="currentColor"'),
@@ -544,7 +635,8 @@ def run_cases(h: Harness) -> int:
     )
 
     for sibling in ("verify-slopegraph.py", "verify-bump.py",
-                    "verify-bubble.py", "verify-beeswarm.py"):
+                    "verify-bubble.py", "verify-beeswarm.py",
+                    "verify-git-graph.py"):
         script = ROOT / "scripts" / sibling
         if not script.is_file():
             print("skip  %s not on this branch; treaty case not applicable"

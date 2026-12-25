@@ -11,6 +11,16 @@ Per-commit adopt/skip reasoning is recorded in [`docs/fork/DECISIONS.md`](docs/f
 
 ---
 
+## 2026-12-25 (twelfth upstream sync)
+
+### Changed
+
+- **Product tree synced to upstream `aadb033` (2.6.283).** 51 to 54 diagram types, PDF export, an MCP server, three built-in skin presets and more Mermaid imports. Reasoning in `docs/fork/DECISIONS.md`.
+- **`report_issue.py` reports to this fork** and does not open upstream issues.
+- CodeQL action updated to 4.39.7.
+
+---
+
 ## 2026-10-25 (fourth upstream sync)
 
 ### Changed

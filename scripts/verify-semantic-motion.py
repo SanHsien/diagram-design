@@ -18,6 +18,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+from html_comments import TokenizerComments
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,8 +28,8 @@ PATTERNS = ROOT / "skills/diagram-design/references/semantic-patterns.md"
 ANIMATION = ROOT / "skills/diagram-design/references/animation.md"
 EXAMPLE = ROOT / "skills/diagram-design/assets/example-policy-trace-animated.html"
 ADR_0002 = ROOT / "docs/adr/0002-semantic-patterns-do-not-expand-the-taxonomy.md"
-MAX_SKILL_BYTES = 40_000
-VISUAL_TYPE_COUNT = 51
+MAX_SKILL_BODY_BYTES = 24_000
+VISUAL_TYPE_COUNT = 54
 
 PATTERN_NAMES = (
     "Fan-in queue / bottleneck",
@@ -40,6 +41,8 @@ PATTERN_NAMES = (
     "Compensating security layers",
     "Traceable block decomposition",
     "Lifecycle phase map",
+    "Problem-investigation decomposition",
+    "Route strip",
 )
 PATTERN_FIELDS = (
     "Selection triggers:",
@@ -83,7 +86,7 @@ def is_approved_google_fonts_stylesheet(value: str) -> bool:
     )
 
 
-class ContractParser(HTMLParser):
+class ContractParser(TokenizerComments, HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -307,12 +310,14 @@ def verify_markdown() -> list[str]:
     # one CR per line, which would otherwise fail the cap on Windows (#246).
     skill_bytes = SKILL.read_bytes().replace(b"\r\n", b"\n")
     skill = skill_bytes.decode("utf-8")
+    # Hosts with a loading limit (Antigravity) count the body, not frontmatter.
+    body_size = len(re.sub(rb"\A---\n.*?\n---\n", b"", skill_bytes, count=1, flags=re.S))
     patterns = PATTERNS.read_text(encoding="utf-8")
     animation = ANIMATION.read_text(encoding="utf-8")
 
-    if len(skill_bytes) > MAX_SKILL_BYTES:
+    if body_size > MAX_SKILL_BODY_BYTES:
         errors.append(
-            f"SKILL.md exceeds {MAX_SKILL_BYTES} bytes: {len(skill_bytes)} bytes"
+            f"SKILL.md body exceeds {MAX_SKILL_BODY_BYTES} bytes: {body_size} bytes"
         )
     pin_problem = skill_lf_pin_problem(GIT_ROOT)
     if pin_problem:
@@ -321,7 +326,7 @@ def verify_markdown() -> list[str]:
         errors.append("SKILL.md must choose semantic pattern before visual type")
     router_position = skill.find("semantic-patterns.md")
     guide_heading = f"### Visual-type guide ({VISUAL_TYPE_COUNT})"
-    guide_position = skill.find(guide_heading)
+    guide_position = skill.find("](references/visual-type-guide.md)")
     if router_position < 0:
         errors.append("SKILL.md must link to semantic-patterns.md")
     if guide_position < 0:
@@ -331,7 +336,9 @@ def verify_markdown() -> list[str]:
     if router_position >= 0 and guide_position >= 0 and router_position > guide_position:
         errors.append("semantic-pattern router must precede the visual-type guide")
 
-    visual_guide = section(skill, guide_heading, "Rules of thumb:")
+    visual_guide = (ROOT / "skills/diagram-design/references/visual-type-guide.md").read_text(encoding="utf-8")
+    if not visual_guide.startswith(guide_heading):
+        errors.append(f"Expected {guide_heading} in visual-type-guide.md")
     visual_rows = re.findall(r"^\|.*\[type-[^)]+\.md\]", visual_guide, re.MULTILINE)
     if len(visual_rows) != VISUAL_TYPE_COUNT:
         errors.append(

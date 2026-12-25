@@ -16,9 +16,13 @@ select = ["E9", "F"]
 # remove the entry when upstream fixes it.
 [tool.ruff.lint.per-file-ignores]
 "scripts/axonometry.py" = ["F841"]
+"scripts/build-procedure-chart-examples.py" = ["F541"]
 "scripts/fix-mojibake.py" = ["F541"]
+"scripts/test-export-pdf.py" = ["F401"]  # unused importlib.util import
 "scripts/test-export-svg-standalone.py" = ["F811"]
 "scripts/test-verify-schedule-network.py" = ["F401"]  # unused subprocess, sys imports
+"scripts/verify-git-graph.py" = ["F841"]
+"scripts/verify-procedure-chart.py" = ["F401"]  # unused CSS_COMMENT_RE import
 "scripts/verify-schedule-network.py" = ["F401"]  # unused sys import
 "scripts/verify-steps.py" = ["F401"]  # unused sys import
 "skills/diagram-design/scripts/drawio_extract.py" = ["F821"]  # NoReturn used only in an annotation

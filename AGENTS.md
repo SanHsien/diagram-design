@@ -5,7 +5,7 @@
 ## 專案定位
 
 這是 [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) 的 MIT fork。
-核心價值是一套給 AI Agent 用的編輯級圖表 skill：51 種視覺類型、純 HTML + SVG、座標與間距可被 4 整除、沒有陰影、圓角最多 10px。不是再做一個 Mermaid 包裝器。
+核心價值是一套給 AI Agent 用的編輯級圖表 skill：54 種視覺類型、純 HTML + SVG、座標與間距可被 4 整除、沒有陰影、圓角最多 10px。不是再做一個 Mermaid 包裝器。
 
 `origin` 是 `SanHsien/diagram-design`，`upstream` 是原作者 repo，預設分支皆為 `main`。
 保留上游作者、MIT 授權與產品 `skills/diagram-design/`、`scripts/`、`commands/`、`prompts/`。本 fork 的維護差異記在 [`FORK.md`](FORK.md) 與 [`docs/fork/DECISIONS.md`](docs/fork/DECISIONS.md)。
@@ -36,7 +36,7 @@
 
 - 一般 overlay 變更直接推 `origin/main`，不開功能分支、不開維護 PR。只有在需要他人審查、或改動風險高到值得先讓 CI 在 PR 上跑一輪時，才退回 **branch → PR → CI → merge**。
 - 修 overlay bug 先補可重現失敗測試，再做最小修正。
-- 上游公開安裝方式、skill frontmatter（`name` + `description`）、51 種類型詞彙、座標可被 4 整除的設計契約視為相容性契約。
+- 上游公開安裝方式、skill frontmatter（`name` + `description`）、54 種類型詞彙、座標可被 4 整除的設計契約視為相容性契約。
 - 不為了套格式而大改上游檔案；Ruff 只閘 E9（語法）與 F（pyflakes），且只掃 fork 的 Python。
 - 使用繁體中文回覆；維護文件以繁中為主，公開產品入口保持英文 `README.md`。
 - 上游更新英文 `README.md` 時：保留頂部 overlay，同步產品說明，不要帶回作者宣傳到 overlay 文件。

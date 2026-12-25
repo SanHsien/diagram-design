@@ -573,3 +573,19 @@ Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed
 - **#11–#13（`export_svg.py` 的 `START_TAG_RE`，ReDoS）**：實測最壞是二次、不是指數（單一標籤 4 萬個屬性耗時 0.07 秒）；輸入是使用者本機要匯出的 SVG，不是網路輸入。
 - **#14、#15（`plantuml_extract.py`、`mermaid_extract.py`，bad-tag-filter）**：比對的是 PlantUML／Mermaid 的連線運算子 `-->`，不是 HTML 註解；這兩支不解析 HTML，`--!>` 的註解結尾差異不適用。
 - **#10（`scripts/verify-sequence-oauth.py` 的 `fail()`）**：只印驗證訊息（缺檔、缺運算子），沒有密碼或憑證進來；CodeQL 是依 OAuth 範例的命名推定。
+
+## 2026-12-25：第十二輪，合併 `d74d8c2..aadb033`（230 commits，2.6.283）、PR #538–#709、issue #527–#700
+
+做法：整段三方合併，以上游樹為準。讀過提交清單，並掃過新增行的下載執行、外連、編碼字串與子行程呼叫；沒有逐行審 3 萬行新增內容。
+
+| 項目 | 結論 |
+|---|---|
+| 新型別 git graph、packet、procedure chart（51→54）、route strip、problem investigation、互動式拓樸文件 | 採 |
+| Mermaid sankey／classDiagram／gitGraph 匯入、PDF 匯出、Claude Desktop ZIP、三個內建 skin preset、MCP server、可重用檢查 action | 採 |
+| 驗證器與匯出修正、測試加速、CI 鎖檔搬到 `ci/` | 採 |
+| 先前釘住的 #520、#523、#528、#529、#531、#533、#534、#535、#537 | 已合併，隨本輪進來；#498、#530、#532、#536 上游關閉未合併，不追 |
+| `report_issue.py` 的回報對象 | **改成 `SanHsien/diagram-design`**。上游版會在使用者同意後對上游開 issue；本 fork 的規則是未經維護者當次同意不寫上游 |
+
+衝突：`setup-uv`、`playwright` 取上游較新版；`@anthropic-ai/claude-code` 留本 fork 較新的 2.1.318；`CHANGELOG.md` 留本 fork 自己的。
+
+延後：仍開啟的 #548、#558、#578、#602、#606、#619、#636、#639、#697、#698、#701–#709 等上游合併；#508、#521 是草稿，維持釘住。觸發條件：上游合併，或本 fork 遇到對應缺陷。
