@@ -615,7 +615,7 @@ def require_diagram_exports(tmp: Path) -> None:
 
         # A broken controller must fail closed instead of writing a partial frame.
         broken_html = re.sub(r"<link\b[^>]*>", "", anim_html, flags=re.I)
-        broken_html = re.sub(r"<script\b[^>]*>.*?</script>", "", broken_html, flags=re.I | re.S)
+        broken_html = re.sub(r"<script\b[^>]*>.*?</script\s*>", "", broken_html, flags=re.I | re.S)
         broken_html = broken_html.replace(
             'data-frame="static" data-static-frame=',
             'data-frame="start" data-static-frame=',

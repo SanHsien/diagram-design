@@ -593,3 +593,8 @@ Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed
 ## 2026-12-25：`pillow` 的 GHSA-rr9w-vmjp-9cg9 延後
 
 `ci/python` 的 `pillow` 沒有修正版可升，警示只影響 `ImageMath`，本 repo 沒有使用。Pillow 發布修正版時升級。
+
+## 2026-12-26：CodeQL #16～#19
+
+- #16 `py/bad-tag-filter`（`scripts/test-export-pdf.py`）：測試用的 `</script>` 比對改成也接受 `</script >`。輸入是本 repo 產生的 HTML，不是安全過濾。
+- #17～#19 `py/clear-text-logging-sensitive-data`（`scripts/test-report-issue.py`、`scripts/verify-mermaid-import.py`）：誤判。印出的是測試名稱與失敗說明，資料全是假的，沒有金鑰。不改程式。
