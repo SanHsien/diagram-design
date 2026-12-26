@@ -598,3 +598,9 @@ Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed
 
 - #16 `py/bad-tag-filter`（`scripts/test-export-pdf.py`）：測試用的 `</script>` 比對改成也接受 `</script >`。輸入是本 repo 產生的 HTML，不是安全過濾。
 - #17～#19 `py/clear-text-logging-sensitive-data`（`scripts/test-report-issue.py`、`scripts/verify-mermaid-import.py`）：誤判。印出的是測試名稱與失敗說明，資料全是假的，沒有金鑰。不改程式。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。產品 `ci.yml` 的 Linux 與 macOS 組合移除，原本只在 Ubuntu 3.12 跑的瀏覽器與像素檢查改在 Windows 3.12 跑；`python39-compat`、打包與 action 自測只是靜態檢查，留在 Linux。同步上游時保留這個矩陣。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。

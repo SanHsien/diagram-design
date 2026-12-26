@@ -10,7 +10,7 @@
 `origin` 是 `SanHsien/diagram-design`，`upstream` 是原作者 repo，預設分支皆為 `main`。
 保留上游作者、MIT 授權與產品 `skills/diagram-design/`、`scripts/`、`commands/`、`prompts/`。本 fork 的維護差異記在 [`FORK.md`](FORK.md) 與 [`docs/fork/DECISIONS.md`](docs/fork/DECISIONS.md)。
 
-主要開發與完整 overlay 驗收環境是 **Windows 11 + PowerShell**；上游 `ci.yml` 另在 Ubuntu／Windows／macOS 跑產品回歸。產品驗證腳本需要 **Python 3.10+**（CI 測 3.9、3.11、3.12）。
+主要開發與完整 overlay 驗收環境是 **Windows 11 + PowerShell**；上游 `ci.yml` 另在 Windows 跑產品回歸。產品驗證腳本需要 **Python 3.10+**（CI 測 3.9、3.11、3.12）。
 
 ## 硬性邊界
 
@@ -21,7 +21,7 @@
 - 不推送到 `upstream`。上游同步先跑 `python tools/check_upstream_updates.py`，逐筆審查後再 merge / cherry-pick；不盲目覆蓋 fork 文件與 Windows gate。
 - 不把本 fork 包裝成原創專案，不移除原作者與 MIT 標示。
 - 不在本 fork 啟用 GitHub Pages 部署（`pages.yml` 已加上游 repo 閘門）。
-- 不把 Playwright 像素 lint 放進 overlay gate；那是上游 Ubuntu 3.12 job 的契約。
+- 不把 Playwright 像素 lint 放進 overlay gate；那是 `ci.yml` 的 Python 3.12 job 在做。
 
 ## 技術與資料流
 

@@ -142,7 +142,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [windows-latest]
         python-version: ["3.11", "3.12"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -168,7 +168,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Set up uv
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: latest-known
@@ -333,7 +333,7 @@ jobs:
         run: python scripts/test-verify-screenshot-freshness.py
 
       - name: Verify README thumbnails
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: readme_thumbs
         run: |
           uv run --locked --project ci/python python scripts/test-build-readme-thumbs.py
@@ -708,12 +708,10 @@ jobs:
       # pin Playwright exactly, and let that pin choose the Chromium build. Bump
       # both together through the uv lockfile.
       #
-      # One platform only. Antialiasing and font fallback differ per OS, so running
-      # a pixel comparison across the whole matrix would compare six oracles rather
-      # than one, and the thresholds are calibrated on Linux Chromium. The other
-      # matrix legs still run every source-level gate.
+      # Fork: Windows only, on the 3.12 leg. Upstream calibrates the thresholds on
+      # Linux Chromium; the 3.11 leg still runs every source-level gate.
       - name: Install Playwright Chromium
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         shell: bash
         run: |
           uv run --locked --project ci/python playwright install --with-deps chromium
@@ -723,7 +721,7 @@ jobs:
       # Chromium are already installed (stalled load, normal load, and
       # non-timeout errors propagating must all hold).
       - name: Verify export snippet stalled-load fallback
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: export_wait
         shell: bash
         run: |
@@ -737,7 +735,7 @@ jobs:
           echo "$out" | grep -q "All export-wait cases passed"
 
       - name: Verify packaged vector PDF exporter
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: export_pdf
         shell: bash
         run: |
@@ -751,19 +749,19 @@ jobs:
       # With Playwright and Chromium installed, the MCP server's browser tools
       # (render, PNG and PDF export) run for real rather than as install hints.
       - name: Verify MCP server browser tools
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: mcp_browser
         run: uv run --locked --project ci/python python scripts/test-mcp-server.py
 
       # The checks before the sweep: a broken linter must not be able to report
       # a clean repository.
       - name: Verify render linter checks
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: render_selftest
         run: uv run --locked --project ci/python python scripts/lint-render.py --self-test
 
       - name: Run render linter
-        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: always() && matrix.os == 'windows-latest' && matrix.python-version == '3.12'
         id: render
         run: uv run --locked --project ci/python python scripts/lint-render.py --all
 

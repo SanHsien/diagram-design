@@ -31,7 +31,7 @@ See [README.md](README.md) for the full picture, including the design system and
 - **Work on a branch** — never commit directly to `main`.
 - **Keep the scope tight.** One PR = one concern. Mixing a new diagram type with a docs rewrite makes review slow.
 - **Keep at most five PRs open at a time.** GitHub enforces this limit for contributors without write access, including draft PRs. Finish review feedback and close or merge an existing PR before opening another. If you have more ideas, open an issue first so we can agree on priority. Maintainers may ask you to close duplicate or superseded PRs.
-- **Python 3.10+ is required** for the development scripts (CI runs 3.11 and 3.12 across Linux, Windows, and macOS).
+- **Python 3.10+ is required** for the development scripts (this fork runs 3.11 and 3.12 on Windows).
 
 ---
 
@@ -368,7 +368,7 @@ There are no golden images, so there is nothing to re-record and no PNGs in the 
 
 ### CI
 
-All pull requests and pushes run these gates on Linux, Windows, and macOS through GitHub Actions (`.github/workflows/ci.yml`). Pixel-based gates run on one Linux leg only, because antialiasing and font fallback differ per OS.
+All pull requests and pushes run these gates on Windows through GitHub Actions (`.github/workflows/ci.yml`); this fork does not verify Linux or macOS. Pixel-based gates run on the Python 3.12 leg only.
 
 ---
 

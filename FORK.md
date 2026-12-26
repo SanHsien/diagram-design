@@ -9,7 +9,7 @@
 - 採 Windows-first 維護：Windows 11 + PowerShell 是主要開發、除錯與完整 overlay 驗收環境。
 - 繁中維護規則放 `FORK.md`；根目錄 `README.md` 必須保持上游英文產品說明（`scripts/verify-docs-sync.py` 會核對 README 架構樹）。
 - 建立可重現的 Windows fork gate、fork CI，以及逐筆審查的上游追蹤。
-- 產品 `ci.yml`（Ubuntu／Windows／macOS 的 lint、geometry、import、screenshot）**保留並在本 fork 跑**。
+- 產品 `ci.yml`（只留 Windows 的 lint、geometry、import、screenshot）**保留並在本 fork 跑**。
 
 **回貢判準：修的是上游的 bug 就送回去；這裡獨創的文件／Windows 維護骨架留在這裡。**
 回貢前必須在當次對話取得維護者明確同意；「fork」「建開發環境」「開 PR」都不是同意。
@@ -63,7 +63,7 @@ python scripts\lint-skin.py --all --baseline
 python scripts\verify-docs-sync.py
 ```
 
-完整產品 CI 還包含 geometry、import、motion、screenshot freshness，以及僅 Ubuntu 3.12 的 Playwright 像素 lint。本機沒跑過的項目不要宣稱已通過。
+完整產品 CI 還包含 geometry、import、motion、screenshot freshness，以及僅 Python 3.12 的 Playwright 像素 lint。本機沒跑過的項目不要宣稱已通過。
 
 只想使用產品、不開發時，請走上游官方來源（見 [`README.md`](README.md)）。不要把 `tools/`、`docs/fork/`、`.github/workflows/fork-maintenance.yml` 當成產品裝包。
 

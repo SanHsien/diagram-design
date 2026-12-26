@@ -4,7 +4,7 @@
 - 本線審查起點：`613d73777665cc6570a631349ca4b65d254a1622`（fork overlay 落地）
 - 上游 `reviewed_through`：`ac490fd1ac4b4014100f93e729cb4ad198700bd4`（未推進；open PR／issue 仍未逐筆讀 diff）
 - 修復落地：同日審查可修項（plugin 版號閘門略過 overlay、`.gitattributes` 不再把 HTML／SVG 當 binary、產品 CI pin SHA、script 結束標籤正則）
-- 主環境：Windows 11、PowerShell、Python 3.14（overlay gate）；產品 CI 仍是上游 `ci.yml`（Ubuntu／Windows／macOS，Python 3.9／3.11／3.12）
+- 主環境：Windows 11、PowerShell、Python 3.14（overlay gate）；產品 CI 仍是上游 `ci.yml`（只留 Windows，Python 3.9／3.11／3.12）
 - 狀態：可繼續當 Windows 維護線。**不是**產品安全審計通過證明。本輪 **不回貢**。
 
 ## 2026-10-25 更新
