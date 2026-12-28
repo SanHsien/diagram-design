@@ -140,3 +140,8 @@ overlay-only、產品原始碼與上游逐位元組相同，所以被上游拒�
 
 - commit：`d74d8c2..aadb033` 共 230 筆（版本 2.6.169 至 2.6.283）全採，型別計數 51→54。
 - PR 水位：**#709**；issue 水位：**#700**。`monitored` 只留 #508、#521。理由見 [`DECISIONS.md`](DECISIONS.md) 2026-12-25。
+
+## 2026-12-29：第十三輪
+
+- 合併 `aadb033..917cb1c`（18 commits，2.6.292），commit 水位 `917cb1c`。
+- PR 水位：**#711**；issue 水位：**#700**。理由見 [`DECISIONS.md`](DECISIONS.md) 2026-12-29。

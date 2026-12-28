@@ -604,3 +604,15 @@ Baseline 推進：`reviewed_pr_through` → 537；`reviewed_through`、`reviewed
 維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。產品 `ci.yml` 的 Linux 與 macOS 組合移除，原本只在 Ubuntu 3.12 跑的瀏覽器與像素檢查改在 Windows 3.12 跑；`python39-compat`、打包與 action 自測只是靜態檢查，留在 Linux。同步上游時保留這個矩陣。
 
 **重審條件**：要在 Linux 或 macOS 上實際使用時。
+
+## 2026-12-29：第十三輪，合併 `aadb033..917cb1c`（18 commits，2.6.292）、PR #710、#711
+
+三方套用，沒有衝突。掃過新增行的下載執行、外連、編碼字串與子行程呼叫，子行程只出現在測試裡、呼叫本 repo 的腳本。
+
+| 項目 | 結論 |
+|---|---|
+| #711 匯入、檢查、匯出防範惡意檔案 | 採 |
+| #705、#707 舊版 Windows 主控台遇到非 ASCII 路徑會出錯 | 採，維護者的環境會遇到 |
+| #706、#709、#697、#698 匯入斷行、範本、文件連結、盒鬚圖動畫標記 | 採 |
+| #619 新的語意樣式 Context map | 採 |
+| #710 Claude Desktop 安裝說明與 ZIP 檢查 | 採；自動附加到 release 的 `claude-skill-release.yml` 限定只在上游執行 |

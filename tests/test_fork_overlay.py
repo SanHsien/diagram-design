@@ -24,7 +24,7 @@ UNGATED_WORKFLOWS = (
     "dependency-freshness.yml",
     "ci-configuration.yml",
 )
-GATED_WORKFLOWS = ("pages.yml", "auto-bump.yml")
+GATED_WORKFLOWS = ("pages.yml", "auto-bump.yml", "claude-skill-release.yml")
 
 
 def test_baseline_file_is_valid_and_complete() -> None:
